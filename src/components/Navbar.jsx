@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Search, Heart, ShoppingBag, User, Menu, X, ChevronDown, Sparkles } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
 import { MegaMenu } from './MegaMenu';
+import logo from "../assets/urban-rich-logo.png";
 
 export const Navbar = () => {
   const { wishlist, cartCount, setIsCartOpen } = useShop();
@@ -42,21 +43,20 @@ export const Navbar = () => {
                 {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
               </button>
 
-              <Link to="/" className="flex flex-col group">
-                <span className="font-serif text-2xl sm:text-3xl font-extrabold tracking-widest text-slate-900 group-hover:opacity-80 transition-opacity">
-                  DOMINAL
-                </span>
-                <span className="text-[9px] tracking-[0.3em] font-semibold text-slate-500 uppercase -mt-1">
-                  Luxury Apparel
-                </span>
-              </Link>
+              <Link to="/" className="flex items-center group">
+  <img
+    src={logo}
+    alt="Urban Rich"
+    className="h-20 w-auto object-contain"
+  />
+</Link>
             </div>
 
             {/* Middle: Desktop Navigation Links */}
             <nav className="hidden lg:flex items-center gap-8">
               <Link 
                 to="/category/men" 
-                className="text-xs font-semibold uppercase tracking-widest text-slate-800 hover:text-black py-2 border-b-2 border-transparent hover:border-black transition-all"
+               className="text-xs font-semibold uppercase tracking-widest text-gray-900 hover:text-[#C9A227] transition-all"
               >
                 Men
               </Link>
@@ -67,7 +67,7 @@ export const Navbar = () => {
                 onMouseEnter={() => setIsMegaMenuOpen(true)}
               >
                 <button 
-                  className="flex items-center gap-1 text-xs font-semibold uppercase tracking-widest text-slate-800 hover:text-black py-2 border-b-2 border-transparent hover:border-black transition-all"
+                  className="text-xs font-semibold uppercase tracking-widest text-gray-900 hover:text-[#C9A227] transition-all"
                 >
                   Categories <ChevronDown className="w-3.5 h-3.5" />
                 </button>
@@ -75,42 +75,49 @@ export const Navbar = () => {
 
               <Link 
                 to="/category/kids" 
-                className="text-xs font-semibold uppercase tracking-widest text-slate-800 hover:text-black py-2 border-b-2 border-transparent hover:border-black transition-all"
+                className="text-xs font-semibold uppercase tracking-widest text-gray-900 hover:text-[#C9A227] transition-all"
               >
                 Kids
               </Link>
 
               <Link 
                 to="/materials" 
-                className="text-xs font-semibold uppercase tracking-widest text-slate-800 hover:text-black py-2 border-b-2 border-transparent hover:border-black transition-all"
+                className="text-xs font-semibold uppercase tracking-widest text-gray-900 hover:text-[#C9A227] transition-all"
               >
                 Materials
               </Link>
 
               <Link 
                 to="/category/all?filter=new" 
-                className="text-xs font-semibold uppercase tracking-widest text-slate-800 hover:text-black py-2 border-b-2 border-transparent hover:border-black transition-all flex items-center gap-1"
+                className="text-xs font-semibold uppercase tracking-widest text-gray-900 hover:text-[#C9A227] transition-all"
               >
                 <Sparkles className="w-3 h-3 text-amber-500" /> New Arrivals
               </Link>
 
               <Link 
                 to="/category/all?filter=bestseller" 
-                className="text-xs font-semibold uppercase tracking-widest text-slate-800 hover:text-black py-2 border-b-2 border-transparent hover:border-black transition-all"
+                className="text-xs font-semibold uppercase tracking-widest text-gray-900 hover:text-[#C9A227] transition-all"
               >
                 Best Sellers
               </Link>
 
               <Link 
                 to="/category/all?filter=sale" 
-                className="text-xs font-bold uppercase tracking-widest text-rose-600 hover:text-rose-700 py-2 border-b-2 border-transparent hover:border-rose-600 transition-all"
+                className="text-xs font-semibold uppercase tracking-widest text-gray-900 hover:text-[#C9A227] transition-all"
               >
                 Sale
               </Link>
             </nav>
 
             {/* Right: Actions (Search, Wishlist, Cart, Profile) */}
-            <div className="flex items-center gap-5 sm:gap-6">
+            <div className="flex items-center gap-4 sm:gap-5">
+
+  <a
+    href="tel:8747876634"
+    className="hidden xl:flex items-center text-sm font-semibold text-gray-900 hover:text-[#C9A227] transition-colors"
+  >
+    📞 8747876634
+  </a>
               
               {/* Search Toggle */}
               <button 
